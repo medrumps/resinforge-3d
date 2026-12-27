@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Visual — Como Usar o ResinForge 3D</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131823;
+      --border: #232d42;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent2: #06b6d4;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #132033 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 18px 64px;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, rgba(16,185,129,.16), rgba(6,182,212,.10));
+      border: 1px solid rgba(16,185,129,.35);
+      border-radius: 22px;
+      padding: 28px 30px;
+      margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      background: rgba(16,185,129,.18);
+      border: 1px solid rgba(16,185,129,.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 30px; color: #fff; }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 15px; }
+    h2 {
+      font-size: 20px;
+      margin: 34px 0 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #06281e;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .tip-box {
+      background: rgba(16,185,129,.10);
+      border: 1px solid rgba(16,185,129,.30);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      font-size: 14px;
+      color: #d1fae5;
+    }
+    .warn-box {
+      background: rgba(245,158,11,.10);
+      border: 1px solid rgba(245,158,11,.35);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      font-size: 14px;
+      color: #fef3c7;
+    }
+    code {
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #6ee7b7;
+      font-size: 13px;
+    }
+    .faq details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    .faq summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #fff;
+      font-size: 15px;
+    }
+    .faq p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #64748b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <span class="pill">Guia Passo a Passo • 100% no seu PC</span>
+      <h1>Bem-vindo ao ResinForge 3D</h1>
+      <p>
+        Transforme qualquer imagem em um modelo 3D fechado (<strong>STL / OBJ / GLB</strong>) pronto para impressão em resina ou filamento —
+        rodando direto no seu próprio computador, sem conta, sem assinatura e com ajuste automático para a potência da sua máquina.
+      </p>
+    </div>
+
+    <h2>1. Como Instalar (só faz uma vez!)</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Extraia o arquivo ZIP</h3>
+        <p>Clique com o botão direito no arquivo <code>ResinForge_3D_Instalador_Windows.zip</code> e escolha <strong>"Extrair Tudo..."</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Clique no Instalador</h3>
+        <p>Abra a pasta extraída e dê <strong>duplo clique</strong> em <code>1_INSTALAR_RESINFORGE_3D.bat</code>.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Pronto para usar!</h3>
+        <p>O instalador cria o ícone <strong>ResinForge 3D</strong> na sua Área de Trabalho e já abre o programa automaticamente no navegador.</p>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>Apareceu uma tela azul "O Windows protegeu o computador"?</strong><br />
+      É normal em programas independentes sem assinatura da Microsoft. Basta clicar em <strong>"Mais informações"</strong> e depois em <strong>"Executar assim mesmo"</strong>. O programa é 100% local e seguro.
+    </div>
+
+    <h2>2. Como Criar seu Primeiro Modelo 3D</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Envie uma imagem</h3>
+        <p>Na coluna esquerda, clique em <strong>"1. Imagem de Entrada"</strong> (ou arraste uma foto/arte direto pra lá). Se quiser testar agora, clique em <strong>"Testar Demo"</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Espere a IA fazer a mágica</h3>
+        <p>Na primeira vez, o programa baixa o modelo de IA (~20 segundos) e salva no cache do seu navegador. Nas próximas vezes, é quase instantâneo!</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Ajuste do seu jeito</h3>
+        <p>Escolha o tipo de 3D e mexa na <strong>Altura (mm)</strong>, <strong>Profundidade</strong> e <strong>Suavização</strong>. O modelo 3D atualiza ao vivo na tela!</p>
+      </div>
+      <div class="card">
+        <div class="step-num">4</div>
+        <h3>Baixe pronto para imprimir</h3>
+        <p>Clique no botão verde <strong>"STL (Resina)"</strong> no topo direito. O arquivo sai em milímetros reais e fechado (watertight), pronto pro Lychee ou ChituBox.</p>
+      </div>
+    </div>
+
+    <h2>3. Qual Tipo de Modelo 3D Escolher?</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Escultura 3D (Dupla-Face)</h3>
+        <p>Cria volume na frente e nas costas com borda arredondada. Ótimo para pingentes, tokens, mascotes, brasões e miniaturas rápidas.</p>
+      </div>
+      <div class="card">
+        <h3>Alto-Relevo / Medalhão</h3>
+        <p>Escultura em relevo sobre uma base sólida e reta atrás (pode escolher Silhueta, Medalhão redondo ou Placa quadrada). Perfeito para chaveiros, moedas e quadros 3D.</p>
+      </div>
+      <div class="card">
+        <h3>Litofania 3D</h3>
+        <p>Converte fotos em chapas com espessura calibrada para colocar luz atrás (abajur / porta-retrato iluminado).</p>
+      </div>
+      <div class="card">
+        <h3>Relevo Colorido (PBR)</h3>
+        <p>Mantém as cores originais da imagem no modelo 3D para visualizar ou exportar em <code>.GLB</code>.</p>
+      </div>
+    </div>
+
+    <h2>4. Controles do Mouse no Visualizador 3D</h2>
+    <div class="card">
+      <p style="color:#e2e8f0; margin:0;">
+        • <strong>Botão Esquerdo (arrastar):</strong> gira o modelo 360° &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Roda do Mouse:</strong> dá zoom &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Botão Direito (arrastar):</strong> move a câmera de lado
+      </p>
+    </div>
+
+    <div class="tip-box">
+      <strong>Dica de ouro para resultados incríveis:</strong> imagens com <strong>fundo branco ou transparente</strong> e boa nitidez geram recortes super limpos. Se a imagem tiver fundo colorido, deixe marcada a opção <em>"Recortar fundo automaticamente"</em> e ajuste o slider de <em>"Tolerância do recorte"</em>.
+    </div>
+
+    <h2>5. Perguntas Frequentes</h2>
+    <div class="faq">
+      <details>
+        <summary>O programa vai pesar ou travar o meu computador?</summary>
+        <p>Não! Assim que o ResinForge 3D abre, ele faz um diagnóstico automático da sua placa de vídeo e memória, ativando o modo seguro ideal para o seu PC (WebGPU para placas dedicadas ou WebAssembly leve para notebooks simples).</p>
+      </details>
+      <details>
+        <summary>Preciso deixar aquela janela preta aberta?</summary>
+        <p>Sim — pode só <strong>minimizar</strong> ela enquanto estiver usando o programa no navegador. Ela é o motorzinho local que faz o site funcionar no seu PC. Quando terminar de usar, é só fechar.</p>
+      </details>
+      <details>
+        <summary>Preciso de internet para usar?</summary>
+        <p>Só na <strong>primeiríssima vez</strong> que gerar um modelo, para baixar o arquivo da IA (cerca de 25 MB). Depois disso, fica salvo no cache do seu navegador e funciona super rápido!</p>
+      </details>
+      <details>
+        <summary>Como faço para abrir o programa nos próximos dias?</summary>
+        <p>É só dar duplo clique no ícone <strong>ResinForge 3D</strong> que ficou na sua Área de Trabalho (ou procurar "ResinForge 3D" no Menu Iniciar).</p>
+      </details>
+      <details>
+        <summary>Quero desinstalar um dia. Como faço?</summary>
+        <p>Abra o Menu Iniciar, procure a pasta <strong>ResinForge 3D</strong> e clique em <strong>"Desinstalar ResinForge 3D"</strong>. Remove tudo limpo em 2 segundos.</p>
+      </details>
+    </div>
+
+    <div class="footer">
+      ResinForge 3D • Processamento 100% Local (WebGPU / WebAssembly)
+    </div>
+  </div>
+</body>
+</html>

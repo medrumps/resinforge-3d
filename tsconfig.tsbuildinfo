@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/components/viewport3d.tsx","./src/engine/depthworker.ts","./src/engine/exporters.ts","./src/engine/hardwareprofiler.ts","./src/engine/meshbuilder.ts"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/tutorialmodal.tsx","./src/components/viewport3d.tsx","./src/engine/depthworker.ts","./src/engine/exporters.ts","./src/engine/hardwareprofiler.ts","./src/engine/meshbuilder.ts"],"version":"5.9.3"}

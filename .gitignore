@@ -1,5 +1,7 @@
 node_modules
 dist
+installer/app/dist
+ResinForge_3D_Instalador_Windows.zip
 .DS_Store
 *.local
 .env

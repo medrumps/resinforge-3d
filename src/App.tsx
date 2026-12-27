@@ -11,6 +11,7 @@ import {
   AlertTriangle,
   Box,
   RefreshCw,
+  HelpCircle,
 } from 'lucide-react';
 import { detectHardwareProfile, type HardwareProfile } from './engine/hardwareProfiler';
 import {
@@ -23,6 +24,7 @@ import {
 } from './engine/meshBuilder';
 import { exportGLB, exportOBJ, exportSTL } from './engine/exporters';
 import { Viewport3D, type PreviewMaterialMode } from './components/Viewport3D';
+import { TutorialModal } from './components/TutorialModal';
 
 const INITIAL_SETTINGS: ForgeSettings = {
   mode: 'double_3d',
@@ -100,6 +102,22 @@ export default function App() {
   const [downloadPct, setDownloadPct] = useState<number | null>(null);
   const [activeBackend, setActiveBackend] = useState<'webgpu' | 'wasm' | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [showTutorial, setShowTutorial] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('resinforge3d_seen_tutorial') !== '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const closeTutorial = () => {
+    setShowTutorial(false);
+    try {
+      localStorage.setItem('resinforge3d_seen_tutorial', '1');
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const workerRef = useRef<Worker | null>(null);
   const reqIdRef = useRef(0);
@@ -270,8 +288,16 @@ export default function App() {
           </div>
         )}
 
-        {/* Export Buttons */}
+        {/* Export & Help Buttons */}
         <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowTutorial(true)}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition cursor-pointer"
+            title="Abrir Guia Passo a Passo"
+          >
+            <HelpCircle className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="hidden sm:inline">Como Usar</span>
+          </button>
           <button
             disabled={!geometry || busy}
             onClick={() => geometry && exportSTL(geometry, imageName)}
@@ -620,6 +646,8 @@ export default function App() {
           onChangeMaterial={setMaterialMode}
         />
       </div>
+
+      <TutorialModal open={showTutorial} onClose={closeTutorial} onTryDemo={handleDemo} />
     </div>
   );
 }
