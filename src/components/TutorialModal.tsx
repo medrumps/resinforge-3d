@@ -19,10 +19,10 @@ const STEPS = [
   {
     icon: Sparkles,
     badge: 'Passo 2 de 4',
-    title: 'A IA cria o 3D direto no seu computador',
+    title: 'Estátua 360° Real ou Relevo Instantâneo',
     description:
-      'Na primeira vez que você usar, o programa baixa o cérebro da IA (leva ~20 segundos) e salva no seu PC. Depois disso, funciona quase instantaneamente e 100% no seu computador, sem enviar nada pra internet.',
-    tip: 'O programa já analisou o seu PC automaticamente e escolheu a configuração segura pra rodar liso sem travar.',
+      'Na aba "Estátua 360°", a IA local (Hunyuan3D-2-mini ou TripoSR) cria o modelo inteiro em 360° com frente, costas e volume real direto na sua placa de vídeo! Na aba "Relevo / Placa", gera medalhões e litofanias em segundos.',
+    tip: 'O instalador já detectou sua placa de vídeo automaticamente (inclusive GTX 1060 ou CPU) e escolheu o motor seguro pra não travar seu PC.',
   },
   {
     icon: Sliders,

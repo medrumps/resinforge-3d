@@ -1,15 +1,17 @@
 @echo off
 chcp 65001 >nul
-title Instalador — ResinForge 3D
+title Instalador — ResinForge 3D v2.0 (360° Real + Relevo)
 color 0A
 
 echo.
 echo  ============================================================
-echo              INSTALADOR RAPIDO — RESINFORGE 3D
+echo          INSTALADOR RAPIDO — RESINFORGE 3D v2.0
+echo        (Estátuas 360° Reais + Alto-Relevo / Litofania)
 echo  ============================================================
 echo.
-echo   Preparando tudo no seu computador (nao precisa de senha
-echo   de administrador nem de instalar nenhum outro programa)...
+echo   Tudo automatico! Nao precisa instalar nada por fora nem
+echo   ter senha de administrador. O instalador vai detectar sua
+echo   placa de video e configurar a IA ideal para o seu PC.
 echo.
 
 set "SRC=%~dp0"
@@ -27,18 +29,26 @@ if not exist "%SRC%app\dist\index.html" (
     exit /b 1
 )
 
-if exist "%DEST%" (
-    rmdir /s /q "%DEST%" >nul 2>&1
-)
 mkdir "%DEST%" >nul 2>&1
 
-echo   [1/3] Copiando arquivos do ResinForge 3D...
+echo   [1/4] Copiando interface e arquivos do ResinForge 3D v2.0...
 xcopy "%SRC%app\*" "%DEST%\" /E /I /Y /Q >nul
 if exist "%SRC%2_COMO_USAR_GUIA_VISUAL.html" (
     copy /Y "%SRC%2_COMO_USAR_GUIA_VISUAL.html" "%DEST%\Guia_Visual_Como_Usar.html" >nul
 )
 
-echo   [2/3] Criando atalho na Area de Trabalho e Menu Iniciar...
+echo   [2/4] Detectando sua placa de video e instalando Motor IA 360°...
+echo         (Na primeira vez pode levar de 3 a 6 minutos baixando o PyTorch)
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%DEST%\instalar_motor_360.ps1"
+if %errorlevel% neq 0 (
+    echo.
+    echo  [AVISO] O Motor 360° nao terminou de instalar agora (talvez sem internet).
+    echo          O modo Relevo/Medalhao ja funciona normalmente e voce pode rodar
+    echo          este instalador novamente depois para ativar o 360° Real.
+    echo.
+)
+
+echo   [3/4] Criando atalho na Area de Trabalho e Menu Iniciar...
 powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ^
   "$sh = New-Object -ComObject WScript.Shell; " ^
   "$desk = [Environment]::GetFolderPath('Desktop'); " ^
@@ -46,7 +56,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ^
   "$s1.TargetPath = '%DEST%\Abrir_ResinForge_3D.bat'; " ^
   "$s1.WorkingDirectory = '%DEST%'; " ^
   "$s1.IconLocation = 'shell32.dll,23'; " ^
-  "$s1.Description = 'Abrir ResinForge 3D (Gerador 3D Local)'; " ^
+  "$s1.Description = 'Abrir ResinForge 3D v2.0 (Gerador 3D 360° Local)'; " ^
   "$s1.Save(); " ^
   "$sm = Join-Path ([Environment]::GetFolderPath('Programs')) 'ResinForge 3D'; " ^
   "New-Item -ItemType Directory -Force -Path $sm | Out-Null; " ^
@@ -62,7 +72,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ^
   "$s4.TargetPath = '%DEST%\Desinstalar_ResinForge_3D.bat'; " ^
   "$s4.Save();"
 
-echo   [3/3] Instalacao concluida com sucesso!
+echo   [4/4] Instalacao concluida com sucesso!
 echo.
 echo  ============================================================
 echo   PRONTO! O icone "ResinForge 3D" ja esta na sua Area de

@@ -1,7 +1,8 @@
 node_modules
 dist
 installer/app/dist
-ResinForge_3D_Instalador_Windows.zip
+installer/app/engine3d/__pycache__
+ResinForge_3D*.zip
 .DS_Store
 *.local
 .env
